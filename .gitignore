@@ -1,0 +1,67 @@
+# Build directories
+/build/
+/build_*/
+/out/
+/cmake-build-*/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+CMakeUserPresets.json
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+
+# Compiled files
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.o
+*.a
+
+# Local databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Code Coverage
+/coverage/
+/coverage_final/
+/coverage.xml
+/coverage_final.xml
+
+# Local dependencies
+/vcpkg/
+/vcpkg_installed/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Local configuration
+.env
+.env.local
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+# Local project documentation
+/docs/
