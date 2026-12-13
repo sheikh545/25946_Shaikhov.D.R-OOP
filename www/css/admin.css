@@ -1,0 +1,218 @@
+.admin-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+}
+
+    .admin-screen .admin-page {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+.admin-page > .page-title, .admin-page > .section-caption {
+    text-align: center;
+}
+
+.admin-locked .admin-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.admin-login {
+    width: 100%;
+    max-width: 540px;
+    margin: 24px auto 0;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .admin-login .field {
+        flex: 1;
+        min-width: 0;
+    }
+
+.admin-content .page-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-add-panel {
+    max-width: 1040px;
+    margin: 24px auto 0;
+    padding: clamp(16px, 2vw, 28px);
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.admin-form-field {
+    min-width: 0;
+}
+
+    .admin-form-field > .text-secondary {
+        margin-bottom: 6px;
+    }
+
+    .admin-form-field .field {
+        width: 100%;
+        min-width: 0;
+    }
+
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-list {
+    margin-top: 20px;
+    padding: 16px clamp(12px, 2vw, 24px);
+}
+
+.admin-row {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) minmax(200px, 1fr) minmax(220px, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+    .admin-row:last-child {
+        border: 0;
+    }
+
+.admin-table-heading {
+    font-weight: 700;
+    color: var(--color-text-secondary);
+}
+
+.admin-product-description {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-product-name {
+    font-weight: 700;
+}
+
+.admin-product-description .text-secondary {
+    font-size: var(--font-size-small);
+}
+
+.admin-editor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+    .admin-editor .field {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        padding: 9px 10px;
+    }
+
+.admin-save {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    font-size: 14px;
+}
+
+.admin-mobile-label {
+    display: none;
+}
+
+.admin-home {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 24px auto 0;
+}
+
+.admin-success {
+    background: var(--color-selected);
+    color: var(--color-primary);
+    border-radius: var(--radius-small);
+    padding: 14px 18px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+    .admin-row {
+        grid-template-columns: 50px minmax(0, 1fr) minmax(120px, .7fr) minmax(120px, .7fr);
+    }
+
+    .admin-editor {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-save {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 740px) {
+    .admin-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-row {
+        grid-template-columns: 50px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .admin-table-heading {
+        display: none;
+    }
+
+    .admin-editor {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .admin-mobile-label {
+        display: block;
+        grid-column: 1 / -1;
+        color: var(--color-text-secondary);
+        font-size: 14px;
+    }
+
+    .admin-login {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-login .field, .admin-login .primary-button {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .admin-form-actions > button {
+        width: 100%;
+    }
+}

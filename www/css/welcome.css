@@ -1,0 +1,163 @@
+.welcome-page {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.welcome-layout {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-rows: 1fr 1.45fr auto;
+    padding: 40px 24px 48px;
+    background: var(--color-background);
+    isolation: isolate;
+    overflow: hidden;
+}
+
+    .welcome-layout::before, .welcome-layout::after {
+        content: "";
+        position: absolute;
+        aspect-ratio: 1;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .welcome-layout::before {
+        top: 0;
+        left: 0;
+        width: 30vw;
+        background: rgba(107,181,64,.12);
+        clip-path: polygon(0 0,100% 0,0 100%);
+    }
+
+    .welcome-layout::after {
+        right: 0;
+        bottom: 0;
+        width: 36vw;
+        background: linear-gradient(135deg,rgba(107,181,64,.16) 0%,rgba(107,181,64,.16) 74%,rgba(107,181,64,.36) 74%,rgba(107,181,64,.36) 100%);
+        clip-path: polygon(100% 0,100% 100%,0 100%);
+    }
+
+.welcome-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.welcome-logo {
+    display: block;
+    width: clamp(240px,34vw,640px);
+    max-width: 100%;
+    max-height: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+.welcome-subtitle {
+    color: var(--color-text-secondary);
+    font-size: clamp(12px,1.1vw,20px);
+    font-weight: 500;
+    letter-spacing: .35em;
+}
+
+.welcome-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: translateY(-60px);
+}
+
+.welcome-title {
+    color: var(--color-text);
+    font-size: clamp(32px,3.8vw,72px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.welcome-description {
+    margin-top: 18px;
+    color: var(--color-text-secondary);
+    font-size: clamp(16px,1.6vw,30px);
+    font-weight: 400;
+}
+
+.welcome-start-button {
+    width: min(100%,480px);
+    min-height: clamp(56px,5vw,90px);
+    margin-top: clamp(24px,2.8vw,48px);
+    padding: 16px 24px;
+    border-radius: var(--radius-large);
+    font-size: clamp(18px,1.7vw,32px);
+    font-weight: 800;
+}
+
+.welcome-error {
+    margin-top: 16px;
+    color: var(--color-error);
+    font-size: var(--font-size-small);
+}
+
+.welcome-footer {
+    color: var(--color-text-secondary);
+    font-size: clamp(12px,1.1vw,20px);
+    font-weight: 400;
+    text-align: center;
+}
+
+@media(max-width:600px) {
+    .welcome-layout {
+        padding: 24px 20px;
+    }
+
+    .welcome-subtitle {
+        letter-spacing: .2em;
+    }
+
+    .welcome-title {
+        font-size: 36px;
+    }
+
+    .welcome-start-button {
+        padding: 16px 24px;
+    }
+
+    .welcome-layout::before {
+        width: 45vw;
+    }
+
+    .welcome-layout::after {
+        width: 55vw;
+    }
+}
+
+@media(max-height:550px) {
+    .welcome-layout {
+        gap: 24px;
+        padding: 24px;
+    }
+
+    .welcome-content {
+        transform: none;
+    }
+
+    .welcome-logo {
+        max-height: 70px;
+    }
+
+    .welcome-title {
+        font-size: 36px;
+    }
+
+    .welcome-start-button {
+        margin-top: 24px;
+        min-height: 60px;
+        font-size: 24px;
+    }
+}
