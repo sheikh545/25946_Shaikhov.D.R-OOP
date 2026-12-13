@@ -8,7 +8,9 @@
 
 namespace
 {
-    const std::vector<std::string> category_names = {"", "Молочные продукты", "Хлеб и выпечка", "Овощи и фрукты", "Напитки", "Бакалея", "Сладости и снеки"};
+    /// \brief Catalog categories, starting with the empty filter for all products.
+    const std::vector<std::string> category_names = { "", "Молочные продукты", "Хлеб и выпечка", "Овощи и фрукты", "Напитки", "Бакалея", "Сладости и снеки" };
+    /// \brief Maximum number of products per page.
     constexpr std::size_t page_size = 6;
 }
 

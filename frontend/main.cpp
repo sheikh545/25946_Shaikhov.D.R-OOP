@@ -10,6 +10,12 @@
 #include "Database.h"
 #include "ShopApplication.h"
 
+/// \brief Starts the NSU Market web application.
+/// \details Initializes Qt, prepares the database and starts the Wt server.
+/// \param argc Number of command line arguments.
+/// \param argv Command line arguments.
+/// \return Server exit code or 1 if startup fails.
+/// 
 int main(int argc, char* argv[])
 {
     int qt_argc = 1;

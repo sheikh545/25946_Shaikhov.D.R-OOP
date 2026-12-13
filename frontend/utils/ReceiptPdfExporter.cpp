@@ -17,6 +17,9 @@
 
 namespace
 {
+    /// \brief Formats an amount for the PDF receipt.
+    /// \param amount Nonnegative amount in kopecks.
+    /// \return Formatted amount in rubles.
     std::string money(long long amount)
     {
         std::string fraction = std::to_string(amount % 100);
@@ -24,6 +27,9 @@ namespace
         return std::to_string(amount / 100) + "," + (fraction.size() == 1 ? "0" : "") + fraction + " руб.";
     }
 
+    /// \brief Converts UTF-8 text to a Qt string.
+    /// \param value UTF-8 string.
+    /// \return Converted Qt string.
     QString text(const std::string& value)
     {
         return QString::fromUtf8(value.data(), static_cast<qsizetype>(value.size()));

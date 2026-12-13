@@ -10,11 +10,19 @@
 
 namespace
 {
+    /// \brief Checks for a nonempty string of ASCII digits.
+    /// \param value Input string.
+    /// \return True if all characters are digits.
     bool digitsOnly(const std::string& value)
     {
         return !value.empty() && value.find_first_not_of("0123456789") == std::string::npos;
     }
 
+    /// \brief Reads a nonnegative integer from a string.
+    /// \param value Input string.
+    /// \param positive True to reject zero.
+    /// \return Parsed integer.
+    /// \throw std::runtime_error If the input is invalid or out of range.
     int parseInteger(const std::string& value, bool positive)
     {
         if (!digitsOnly(value))
@@ -39,6 +47,10 @@ namespace
     }
 
 
+    /// \brief Converts a positive price in rubles to kopecks.
+    /// \param value Price with an optional decimal point or comma and up to two decimal digits.
+    /// \return Price in kopecks.
+    /// \throw std::runtime_error If the price is invalid or too large.
     long long parsePrice(std::string value)
     {
         std::replace(value.begin(), value.end(), ',', '.');
@@ -70,6 +82,9 @@ namespace
         return price;
     }
 
+    /// \brief Formats a price for the admin input field.
+    /// \param price Price in kopecks.
+    /// \return Price in rubles with a decimal comma.
     std::string priceText(long long price)
     {
         std::string fraction = std::to_string(price % 100);
@@ -80,11 +95,18 @@ namespace
         return std::to_string(price / 100) + "," + fraction;
     }
 
+    /// \brief Reads text from an input field and removes surrounding whitespace.
+    /// \param field Input widget.
+    /// \return Trimmed UTF-8 text.
     std::string trimmed(Wt::WLineEdit* field)
     {
         return QString::fromStdString(field->text().toUTF8()).trimmed().toStdString();
     }
 
+    /// \brief Creates a labeled form cell.
+    /// \param form Parent form container.
+    /// \param label Field label.
+    /// \return New form cell.
     Wt::WContainerWidget* formField(Wt::WContainerWidget* form, const std::string& label)
     {
         Wt::WContainerWidget* cell = Ui::box(form, "admin-form-field");
@@ -92,6 +114,11 @@ namespace
         return cell;
     }
 
+    /// \brief Creates a labeled input field.
+    /// \param form Parent form container.
+    /// \param label Field label.
+    /// \param placeholder Placeholder text.
+    /// \return New input field.
     Wt::WLineEdit* addField(Wt::WContainerWidget* form, const std::string& label, const std::string& placeholder)
     {
         Wt::WLineEdit* field = formField(form, label)->addNew<Wt::WLineEdit>();
