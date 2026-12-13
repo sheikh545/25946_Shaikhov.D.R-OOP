@@ -142,6 +142,11 @@ Start-Process .\docs\doxygen\html\index.html
 
 Настройки находятся в файле `Doxyfile`. Готовая HTML-документация сохраняется в `docs/doxygen/html`. Сборка и запуск приложения для её генерации не нужны.
 
+## Документация и тестирование
+
+- [Документация Doxygen](https://sheikh545.github.io/25946_Shaikhov.D.R-OOP//doxygen/html/index.html)
+- [Отчет о покрытии тестами](https://sheikh545.github.io/25946_Shaikhov.D.R-OOP//coverage_final/index.html)
+- 
 ## Сторонние ресурсы
 
 В проекте используются стандартные ресурсы Wt и шрифт Manrope. Они распространяются на условиях своих лицензий.
