@@ -65,3 +65,6 @@ Thumbs.db
 
 # Local project documentation
 /docs/
+
+# Standard Wt resources
+/www/resources/
