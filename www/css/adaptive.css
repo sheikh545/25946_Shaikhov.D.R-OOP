@@ -1,0 +1,215 @@
+.shop-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+}
+
+.app-header {
+    height: auto;
+    min-height: clamp(4.75rem, 5vw, 5.75rem);
+    padding: 0.75rem clamp(1rem, 2.5vw, 3rem);
+}
+
+.page-body {
+    width: 100%;
+    padding: clamp(1rem, 2vw, 2.125rem) clamp(1rem, 2.5vw, 3rem);
+}
+
+.welcome-layout {
+    min-height: 100svh;
+    grid-template-rows: minmax(min-content, 2fr) minmax(min-content, 3fr) auto;
+    gap: clamp(1rem, 3vh, 2rem);
+    background: linear-gradient(135deg, #6bb5401f 50%, transparent 50%) top left / clamp(9rem, 30vw, 36rem) clamp(9rem, 30vw, 36rem) no-repeat, linear-gradient(135deg, transparent 50%, #6bb54029 50%,
+    #6bb54029 75%, #6bb5405c 75%) bottom right / clamp(12rem, 36vw, 44rem) clamp(12rem, 36vw, 44rem) no-repeat, var(--color-background);
+}
+
+    .welcome-layout::before,
+    .welcome-layout::after,
+    .success-page::after {
+        content: none;
+    }
+
+.welcome-content {
+    transform: translateY(clamp(-60px, -5vh, -20px));
+}
+
+@media (max-height: 550px) {
+    .welcome-content {
+        transform: none;
+    }
+}
+
+.catalog-search .field,
+.cart-product,
+.order-details {
+    min-width: 0;
+}
+
+.image-placeholder {
+    border-radius: var(--radius-small);
+    background: var(--color-background);
+}
+
+.cart-empty {
+    padding: 1.5rem 0;
+}
+
+.catalog-pagination,
+.pagination-pages,
+.cart-item-bottom,
+.receipt-meta {
+    flex-wrap: wrap;
+}
+
+.page-number,
+.quantity-control button {
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.cart-remove:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.order-product .order-image {
+    width: clamp(2rem, 4vw, 4.125rem);
+    height: clamp(2.5rem, 5vw, 5.125rem);
+    flex-shrink: 0;
+}
+
+.order-unit {
+    font-size: var(--font-size-small);
+    font-weight: 400;
+}
+
+.payment-page,
+.success-page,
+.receipt-page {
+    flex: 1;
+    min-height: 0;
+}
+
+.payment-amount {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+}
+
+.payment-notice {
+    text-align: center;
+}
+
+.payment-back {
+    min-width: 0;
+}
+
+.success-page {
+    background: linear-gradient(135deg, transparent 50%, #6bb5401a 50%) bottom right / clamp(10rem, 30vw, 36rem) clamp(10rem, 30vw, 36rem) no-repeat;
+}
+
+.success-mark {
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 800;
+}
+
+.receipt-items,
+.receipt-payment {
+    border-top: 1px dashed var(--color-border);
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+}
+
+.app-error {
+    max-width: 1920px;
+    width: 100%;
+    margin: auto;
+    padding: 0.75rem clamp(1rem, 2.5vw, 3rem);
+    color: var(--color-error);
+}
+
+@media (max-width: 620px) {
+    .cart-panel,
+    .order-items,
+    .order-discounts,
+    .order-totals,
+    .receipt-paper {
+        padding: 1rem;
+    }
+
+    .order-product {
+        font-size: 1rem;
+    }
+
+        .order-product .order-image {
+            display: none;
+        }
+
+    .order-table th,
+    .order-table td {
+        padding: 0.75rem 0.25rem;
+    }
+
+    .promo-row {
+        flex-wrap: wrap;
+    }
+
+        .promo-row .field {
+            flex-basis: 100%;
+        }
+
+    .amount-row,
+    .total-row {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 390px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-line {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-height: 550px) {
+    .welcome-layout {
+        grid-template-rows: auto 1fr auto;
+    }
+}
+
+@media print {
+    .app-header,
+    .app-error,
+    .receipt-page > .page-title,
+    .receipt-actions {
+        display: none !important;
+    }
+
+    html,
+    body,
+    .app-shell,
+    .page-stack,
+    .shop-screen,
+    .receipt-page {
+        min-height: 0;
+        background: #fff;
+    }
+
+    .receipt-page,
+    .receipt-paper {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+    }
+
+    .receipt-line {
+        break-inside: avoid;
+    }
+}

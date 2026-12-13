@@ -43,3 +43,28 @@ if(BUILD_TESTS)
     add_subdirectory(tests)
 endif()
 
+option(BUILD_FRONTEND "Build Wt frontend" OFF)
+
+if(BUILD_FRONTEND)
+    find_package(wt CONFIG REQUIRED)
+    find_package(Threads REQUIRED)
+    find_package(Qt6 REQUIRED COMPONENTS Gui)
+
+    add_executable(nsu_market frontend/main.cpp frontend/ShopApplication.cpp frontend/BackendSession.cpp frontend/pages/WelcomePage.cpp frontend/pages/CatalogPage.cpp frontend/pages/OrderPage.cpp frontend/pages/PaymentPage.cpp 
+        frontend/pages/SuccessPage.cpp frontend/pages/ReceiptPage.cpp frontend/pages/AdminPage.cpp frontend/components/ProductCard.cpp frontend/components/CartPanel.cpp frontend/utils/ReceiptPdfExporter.cpp)
+
+    target_link_libraries(nsu_market PRIVATE shop_core Wt::Wt Wt::HTTP Threads::Threads Qt6::Gui)
+    target_compile_definitions(nsu_market PRIVATE QT_NO_KEYWORDS)
+    copy_qt_libraries(nsu_market)
+
+    if(WIN32)
+        add_custom_command(TARGET nsu_market POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:Qt6::Gui>" "$<TARGET_FILE_DIR:nsu_market>" VERBATIM )
+        if(TARGET Qt6::QWindowsIntegrationPlugin)
+            add_custom_command(TARGET nsu_market POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:nsu_market>/platforms"
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:Qt6::QWindowsIntegrationPlugin>" "$<TARGET_FILE_DIR:nsu_market>/platforms"
+                VERBATIM
+            )
+        endif()
+    endif()
+endif()
