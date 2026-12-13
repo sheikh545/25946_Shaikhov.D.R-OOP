@@ -1,0 +1,7 @@
+<map id="AdminPage" name="AdminPage">
+<area shape="rect" id="Node000001" title="Manages the store catalog in admin mode." alt="" coords="100,488,221,856"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,176,151,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,257,131,488,125,489,86,262"/>
+<area shape="rect" id="Node000003" href="$class_backend_session.html" title="Connects the frontend to the backend." alt="" coords="174,5,312,416"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,413,199,472,194,470,206,418"/>
+</map>

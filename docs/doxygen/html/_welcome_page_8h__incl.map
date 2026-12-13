@@ -1,0 +1,9 @@
+<map id="frontend/pages/WelcomePage.h" name="frontend/pages/WelcomePage.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="61,5,267,32"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,80,59,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,35,69,75,67,70,140,30"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="82,80,246,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="166,31,166,66,162,63,162,34"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="270,80,372,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="192,30,283,72,277,74,191,35"/>
+</map>

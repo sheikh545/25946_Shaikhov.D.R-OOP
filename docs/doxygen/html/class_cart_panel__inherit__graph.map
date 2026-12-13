@@ -1,0 +1,5 @@
+<map id="CartPanel" name="CartPanel">
+<area shape="rect" id="Node000001" title="Displays the shopping cart." alt="" coords="8,123,149,448"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,151,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,87,81,123,76,122,78,93"/>
+</map>

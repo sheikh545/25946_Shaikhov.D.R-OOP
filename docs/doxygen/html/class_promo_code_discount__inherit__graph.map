@@ -1,0 +1,5 @@
+<map id="PromoCodeDiscount" name="PromoCodeDiscount">
+<area shape="rect" id="Node000001" title="Calculates a promo code discount." alt="" coords="5,229,158,405"/>
+<area shape="rect" id="Node000002" href="$class_discount.html" title="Base class for discounts." alt="" coords="36,5,128,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,193,84,230,79,229,81,199"/>
+</map>

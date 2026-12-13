@@ -1,0 +1,9 @@
+<map id="OrderPage" name="OrderPage">
+<area shape="rect" id="Node000001" title="Displays the order before payment." alt="" coords="171,488,316,899"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,176,151,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,257,176,488,171,489,94,262"/>
+<area shape="rect" id="Node000003" href="$class_backend_session.html" title="Connects the frontend to the backend." alt="" coords="174,5,312,416"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="244,413,246,472,241,471,243,418"/>
+<area shape="rect" id="Node000004" href="$struct_quote.html" title="Stores the purchase price and discounts." alt="" coords="336,101,463,320"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="366,317,318,473,313,471,363,322"/>
+</map>

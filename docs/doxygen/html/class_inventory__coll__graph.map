@@ -1,0 +1,5 @@
+<map id="Inventory" name="Inventory">
+<area shape="rect" id="Node000001" title="Manages products and stock through the database." alt="" coords="11,595,134,835"/>
+<area shape="rect" id="Node000002" href="$class_database.html" title="Manages the SQLite database." alt="" coords="5,5,140,523"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,519,75,578,70,578,72,525"/>
+</map>

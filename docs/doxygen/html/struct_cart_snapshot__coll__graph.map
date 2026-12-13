@@ -1,0 +1,5 @@
+<map id="CartSnapshot" name="CartSnapshot">
+<area shape="rect" id="Node000001" title="Stores the current cart state." alt="" coords="5,296,179,387"/>
+<area shape="rect" id="Node000002" href="$struct_quote.html" title="Stores the purchase price and discounts." alt="" coords="29,5,156,224"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,221,95,280,90,279,91,226"/>
+</map>

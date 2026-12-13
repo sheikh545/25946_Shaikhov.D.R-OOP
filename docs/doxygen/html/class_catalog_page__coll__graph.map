@@ -1,0 +1,10 @@
+<map id="CatalogPage" name="CatalogPage">
+<area shape="rect" id="Node000001" title="Displays the product catalog and cart." alt="" coords="107,607,234,1060"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,151,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,87,73,285,78,409,90,534,109,630,104,630,85,535,72,410,68,285,75,92"/>
+<area shape="rect" id="Node000004" href="$class_cart_panel.html" title="Displays the shopping cart." alt="" coords="100,167,241,492"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="93,86,121,167,116,167,94,91"/>
+<area shape="rect" id="Node000003" href="$class_backend_session.html" title="Connects the frontend to the backend." alt="" coords="265,124,403,535"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="269,532,241,623,237,621,266,537"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="171,489,173,590,168,589,170,494"/>
+</map>

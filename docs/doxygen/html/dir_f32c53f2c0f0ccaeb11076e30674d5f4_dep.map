@@ -1,0 +1,12 @@
+<map id="database" name="database">
+<area shape="rect" id="node1" href="dir_f32c53f2c0f0ccaeb11076e30674d5f4.html" title="database" alt="" coords="105,5,180,32"/>
+<area shape="rect" id="node2" href="dir_0990ca8e977ac8924c53a0404788404e.html" title="checkout" alt="" coords="5,80,80,107"/>
+<area shape="poly" id="edge1" href="dir_000003_000000.html" alt="" coords="128,32,74,73,71,68,122,33"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000003_000000.html" title="1" alt="" coords="76,68,83,84"/>
+<area shape="rect" id="node3" href="dir_7986a7ac67320af90bd18f5a5ff2d95c.html" title="discounts" alt="" coords="104,80,181,107"/>
+<area shape="poly" id="edge3" href="dir_000003_000004.html" alt="" coords="144,31,145,66,140,63,141,34"/>
+<area shape="rect" id="edge3-headlabel" href="dir_000003_000004.html" title="1" alt="" coords="147,53,154,69"/>
+<area shape="rect" id="node4" href="dir_4270bfced15e0e73154b13468c7c9ad9.html" title="core" alt="" coords="205,80,251,107"/>
+<area shape="poly" id="edge2" href="dir_000003_000002.html" alt="" coords="158,30,204,70,199,70,156,35"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000003_000002.html" title="2" alt="" coords="201,53,208,69"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="CartItem" name="CartItem">
+<area shape="rect" id="Node000001" title="Represents one product in the cart and its quantity." alt="" coords="5,467,117,621"/>
+<area shape="rect" id="Node000002" href="$class_product.html" title="Stores product information." alt="" coords="8,5,115,395"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,392,64,450,59,450,61,397"/>
+</map>

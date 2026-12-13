@@ -1,0 +1,26 @@
+var class_shop_application =
+[
+    [ "ShopApplication", "class_shop_application.html#a8f7e2717c91fe361519da1b0753bfe6b", null ],
+    [ "cancelPurchase", "class_shop_application.html#ad68864874ae19f7eb9f8c02daa8d4140", null ],
+    [ "clearReceipt", "class_shop_application.html#aae01e7daf73651003fab91c74c9304ad", null ],
+    [ "createPages", "class_shop_application.html#af7370942484cf75f231f884b0d1cb6dc", null ],
+    [ "finishPurchase", "class_shop_application.html#a6157174764d6f51c8ba13ac4b97c3502", null ],
+    [ "pay", "class_shop_application.html#a2ed6ec898e1d0db870824c869001ba70", null ],
+    [ "showCatalog", "class_shop_application.html#a72a5c7dcd935405ebdad7f06bbaa4ebb", null ],
+    [ "showOrder", "class_shop_application.html#aedd438b98f9cae20aaf5a304d5ec299e", null ],
+    [ "showPayment", "class_shop_application.html#a0cad29e1ca89b1bd350ecde719c23119", null ],
+    [ "showReceipt", "class_shop_application.html#a03bbc2dde3dd269614a9ace680344fcc", null ],
+    [ "startPurchase", "class_shop_application.html#ac94b95a6d5146a467dd8ab50f373c7cb", null ],
+    [ "backend", "class_shop_application.html#a0ab655edbecdb7a775d4eaf662595b1c", null ],
+    [ "catalog_page", "class_shop_application.html#ad70f1d722c09a5aa6a9285be6454a96a", null ],
+    [ "expected_quote", "class_shop_application.html#a582f705db9828d6bff9925ad712df7c0", null ],
+    [ "last_receipt", "class_shop_application.html#a92779666db0bfd072f7ff7709cd4f19e", null ],
+    [ "order_page", "class_shop_application.html#a5552cb7efafba8ce6387be4d9bb1a83d", null ],
+    [ "pages", "class_shop_application.html#a6cf1d505303d76d2d80cbf37e14cd481", null ],
+    [ "payment_in_progress", "class_shop_application.html#aa822fe80132fa6d1fef07733f7d94b08", null ],
+    [ "payment_page", "class_shop_application.html#a43dda9f48029e59790f97122026ae430", null ],
+    [ "pdf", "class_shop_application.html#a100e50c145cca36b9177752e588ffa77", null ],
+    [ "receipt_page", "class_shop_application.html#a38dd3f1663ce575f43285ea4032a3be8", null ],
+    [ "success_page", "class_shop_application.html#aaf5f191bd93bb283cfe149fc03286224", null ],
+    [ "welcome_page", "class_shop_application.html#ac2d9a9000a5195d606fad6a250b0270f", null ]
+];

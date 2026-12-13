@@ -1,0 +1,25 @@
+var class_catalog_page =
+[
+    [ "CatalogPage", "class_catalog_page.html#ada28859b9dc3e172b7e0e852dc98c4d6", null ],
+    [ "backRequested", "class_catalog_page.html#ad3faacd85f8c3c61f7123f038b34ef60", null ],
+    [ "chooseCategory", "class_catalog_page.html#a20b0c93df67d988d35b769fa16debd6a", null ],
+    [ "loadProducts", "class_catalog_page.html#a8377f9f3fe49c1c5ef5bb61a02aca9a6", null ],
+    [ "orderRequested", "class_catalog_page.html#a845745103f0c93a2e69c558f49be2ad4", null ],
+    [ "perform", "class_catalog_page.html#a0b562c479a29fd92d50ffb773631ba2e", null ],
+    [ "refresh", "class_catalog_page.html#a7b8c9139c85d9754198dea974d58c04f", null ],
+    [ "renderProducts", "class_catalog_page.html#ac80eab1905c204f8624de757605051e4", null ],
+    [ "setError", "class_catalog_page.html#a779d43cd1cd7dcf7eb1cc14cf859d263", null ],
+    [ "updateCart", "class_catalog_page.html#a6a14fb9d7b7b56685e3ad5431724a126", null ],
+    [ "back_requested", "class_catalog_page.html#a6b897a380983e433b1fc500b644e09f7", null ],
+    [ "backend", "class_catalog_page.html#a903dd9cc52ef7c846113ae2fd159230d", null ],
+    [ "cart", "class_catalog_page.html#a5d9319d5c26c844e9276c7da8d4e2c05", null ],
+    [ "categories", "class_catalog_page.html#aa75085f6d13af00aef0ffdd5a71a7daf", null ],
+    [ "category", "class_catalog_page.html#a6fe3fc3077303fcc6010520c5e93cbe7", null ],
+    [ "error", "class_catalog_page.html#a13fbb218d734ad0fc8013f5c55469525", null ],
+    [ "grid", "class_catalog_page.html#a3dc5fdfadf33452142bbe63efd7b157a", null ],
+    [ "order_requested", "class_catalog_page.html#a14e627fcc0da94ab5944577ffc78bec0", null ],
+    [ "page_index", "class_catalog_page.html#a29da2a7993de8a338f4d8a33866bf9de", null ],
+    [ "pagination", "class_catalog_page.html#affd639e108ac52af974b014ca17c19d7", null ],
+    [ "products", "class_catalog_page.html#aa636675248ba420d6415c566bff7c1ca", null ],
+    [ "search", "class_catalog_page.html#a408b3a4a342b5903441e0727a85b9f7a", null ]
+];

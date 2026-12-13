@@ -1,0 +1,31 @@
+<map id="checkout/Receipt.cpp" name="checkout/Receipt.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="380,5,528,32"/>
+<area shape="rect" id="Node000002" href="$_receipt_8h.html" title=" " alt="" coords="204,80,282,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="415,34,296,77,293,72,419,31"/>
+<area shape="rect" id="Node000010" href="$_shop_exception_8h.html" title=" " alt="" coords="335,80,455,107"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="445,31,417,70,413,66,442,34"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="480,80,548,107"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="465,30,496,68,491,68,464,35"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="572,80,639,107"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="480,30,568,72,563,73,480,35"/>
+<area shape="rect" id="Node000003" href="$_cart_8h.html" title=" " alt="" coords="62,155,120,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,109,133,150,130,145,218,105"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="207,379,260,405"/>
+<area shape="poly" id="edge11_Node000002_Node000006" title=" " alt="" coords="244,105,236,229,236,364,231,362,231,229,240,109"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="113,229,170,256"/>
+<area shape="poly" id="edge12_Node000002_Node000007" title=" " alt="" coords="229,109,192,156,156,217,152,214,187,153,232,105"/>
+<area shape="rect" id="Node000008" href="$_quote_8h.html" title=" " alt="" coords="245,229,313,256"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="247,105,275,215,270,214,245,109"/>
+<area shape="rect" id="Node000009" href="$_payment_result_8h.html" title=" " alt="" coords="296,304,419,331"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="251,104,283,153,306,190,327,228,351,290,346,289,322,230,301,193,278,156,250,110"/>
+<area shape="rect" id="Node000004" href="$_cart_item_8h.html" title=" " alt="" coords="5,229,89,256"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="82,184,65,217,60,215,84,179"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="100,179,127,216,122,217,100,185"/>
+<area shape="rect" id="Node000005" href="$_product_8h.html" title=" " alt="" coords="51,304,128,331"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="55,254,77,290,72,291,54,259"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="115,329,197,370,192,372,114,334"/>
+<area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="277,255,244,365,240,362,273,258"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="339,331,269,373,267,368,333,332"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="386,155,465,181"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="401,105,417,141,412,140,399,110"/>
+</map>

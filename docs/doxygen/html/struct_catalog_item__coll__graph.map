@@ -1,0 +1,5 @@
+<map id="CatalogItem" name="CatalogItem">
+<area shape="rect" id="Node000001" title="Stores a catalog entry." alt="" coords="18,467,100,536"/>
+<area shape="rect" id="Node000002" href="$class_product.html" title="Stores product information." alt="" coords="5,5,112,395"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,392,61,450,56,450,57,397"/>
+</map>

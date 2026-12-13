@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['calculate_0',['calculate',['../class_discount.html#ab85548fa086428a982b81c421181dec7',1,'Discount::calculate()'],['../class_loyalty_card_discount.html#ad9fe79c3fc755e9952e2aefa1ec4d894',1,'LoyaltyCardDiscount::calculate()'],['../class_promo_code_discount.html#a3c545d4c0c776823c615da797b482d5b',1,'PromoCodeDiscount::calculate()'],['../class_quantity_discount.html#a08667406a82ac3cd41e2a67926593c33',1,'QuantityDiscount::calculate()']]],
+  ['calculatequote_1',['calculateQuote',['../class_checkout.html#a5da0b60cc9393ef0735d4bd4b3dbee8b',1,'Checkout::calculateQuote()'],['../class_backend_session.html#aeaf826417f4be95b471efec760943e77',1,'BackendSession::calculateQuote()']]],
+  ['calculatetotal_2',['calculateTotal',['../class_cart.html#ae417742bc29c9b71e40feefb0095c039',1,'Cart::calculateTotal()'],['../class_cart_item.html#a5b72fbbdfe3f24c9f87360eebb488fcd',1,'CartItem::calculateTotal()']]],
+  ['cancelpurchase_3',['cancelPurchase',['../class_shop_application.html#ad68864874ae19f7eb9f8c02daa8d4140',1,'ShopApplication']]],
+  ['cardpayment_4',['CardPayment',['../class_card_payment.html#a0063d4bf89e2a713253f86e593001b74',1,'CardPayment']]],
+  ['cartitem_5',['CartItem',['../class_cart_item.html#a3165bddbf33c5cd0fdb6a24563613520',1,'CartItem']]],
+  ['cartpanel_6',['CartPanel',['../class_cart_panel.html#ae11e4c83458f84ac2c1f4339635b9971',1,'CartPanel']]],
+  ['catalogpage_7',['CatalogPage',['../class_catalog_page.html#ada28859b9dc3e172b7e0e852dc98c4d6',1,'CatalogPage']]],
+  ['changequantity_8',['changeQuantity',['../class_cart.html#a20bf446a5dbc599e290878ce412e3d7e',1,'Cart::changeQuantity()'],['../class_checkout.html#a2b046aef1e081f1f3e94f32da1204b14',1,'Checkout::changeQuantity()'],['../class_backend_session.html#af9e5461cace7d9446bb9c2b3633253a4',1,'BackendSession::changeQuantity()']]],
+  ['checkout_9',['Checkout',['../class_checkout.html#ac16c25c9f30090300f83fb869e3253c3',1,'Checkout']]],
+  ['checkpromocompatibility_10',['checkPromoCompatibility',['../class_checkout.html#ae2382715768b4aae49aa12522a997883',1,'Checkout']]],
+  ['choosecategory_11',['chooseCategory',['../class_catalog_page.html#a20b0c93df67d988d35b769fa16debd6a',1,'CatalogPage']]],
+  ['clear_12',['clear',['../class_cart.html#a618b8a521ab226e929c275f128709dbe',1,'Cart']]],
+  ['clearcart_13',['clearCart',['../class_checkout.html#a3aa5684891b39d97ab32e7108dfef33d',1,'Checkout::clearCart()'],['../class_backend_session.html#a9c32f69b80f891889d138394acc3c537',1,'BackendSession::clearCart()']]],
+  ['clearreceipt_14',['clearReceipt',['../class_receipt_page.html#aa5d79e21332aaca80322f549e86214e9',1,'ReceiptPage::clearReceipt()'],['../class_success_page.html#add64170f6939926375b36850a0e875c1',1,'SuccessPage::clearReceipt()'],['../class_shop_application.html#aae01e7daf73651003fab91c74c9304ad',1,'ShopApplication::clearReceipt()']]],
+  ['clearrequested_15',['clearRequested',['../class_cart_panel.html#a4d9643aa3b0cddaa01e02a7c2f91f347',1,'CartPanel']]],
+  ['commitpurchase_16',['commitPurchase',['../class_database.html#a0de04cc12d611f3f9ffce18d521db504',1,'Database']]],
+  ['completepurchase_17',['completePurchase',['../class_checkout.html#a90ded98e6facb03fe2ff805f749ca794',1,'Checkout::completePurchase()'],['../class_backend_session.html#a955a0acdbb660121bb38c684e435f623',1,'BackendSession::completePurchase()']]],
+  ['connection_18',['connection',['../class_database.html#adbf6fad8b74e7f9f5a1b2b8316baa164',1,'Database']]],
+  ['create_19',['create',['../class_receipt_pdf_exporter.html#a7ee90f45c1dd34f8d78bd626f6835128',1,'ReceiptPdfExporter']]],
+  ['createaddform_20',['createAddForm',['../class_admin_page.html#aceccaa8cf06070805561812e92e1dd59',1,'AdminPage']]],
+  ['createpages_21',['createPages',['../class_shop_application.html#af7370942484cf75f231f884b0d1cb6dc',1,'ShopApplication']]]
+];

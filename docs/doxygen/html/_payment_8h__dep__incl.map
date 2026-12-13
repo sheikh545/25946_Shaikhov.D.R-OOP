@@ -1,0 +1,23 @@
+<map id="payments/Payment.h" name="payments/Payment.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="427,5,572,32"/>
+<area shape="rect" id="Node000002" href="$_checkout_8h.html" title=" " alt="" coords="130,80,275,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="431,37,255,82,254,77,435,35"/>
+<area shape="rect" id="Node000006" href="$_card_payment_8h.html" title=" " alt="" coords="317,80,490,107"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="474,40,422,82,419,77,469,42"/>
+<area shape="rect" id="Node000008" href="$_payment_8cpp.html" title=" " alt="" coords="704,80,864,107"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="564,34,737,79,731,80,564,39"/>
+<area shape="rect" id="Node000009" href="$_q_r_payment_8h.html" title=" " alt="" coords="514,80,680,107"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="529,39,583,80,578,79,528,44"/>
+<area shape="rect" id="Node000003" href="$_checkout_8cpp.html" title=" " alt="" coords="104,155,264,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="198,120,189,156,185,153,193,123"/>
+<area shape="rect" id="Node000004" href="$_backend_session_8cpp.html" title=" " alt="" coords="500,155,695,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="287,107,530,153,526,155,286,113"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html" title=" " alt="" coords="5,155,80,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="162,116,72,156,70,152,159,111"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="452,110,566,154,561,154,451,115"/>
+<area shape="rect" id="Node000007" href="$_card_payment_8cpp.html" title=" " alt="" coords="288,155,475,181"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="397,120,387,156,383,152,393,123"/>
+<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="599,121,599,156,595,153,595,124"/>
+<area shape="rect" id="Node000010" href="$_q_r_payment_8cpp.html" title=" " alt="" coords="720,155,899,181"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="649,109,775,154,769,154,648,115"/>
+</map>

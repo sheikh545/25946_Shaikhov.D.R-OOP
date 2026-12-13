@@ -1,0 +1,9 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_discount.html" title="Base class for discounts." alt="" coords="5,56,79,83"/>
+<area shape="rect" id="Node000001" href="$class_loyalty_card_discount.html" title="Calculates a loyalty card discount." alt="" coords="127,5,270,32"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="92,50,157,31,153,34,95,55"/>
+<area shape="rect" id="Node000002" href="$class_promo_code_discount.html" title="Calculates a promo code discount." alt="" coords="127,56,270,83"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="94,67,130,68,125,70,95,72"/>
+<area shape="rect" id="Node000003" href="$class_quantity_discount.html" title="Calculates a discount based on product quantity." alt="" coords="137,107,260,133"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="94,83,157,105,153,107,93,89"/>
+</map>

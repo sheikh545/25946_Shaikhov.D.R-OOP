@@ -1,0 +1,21 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,208,162,235"/>
+<area shape="rect" id="Node000001" href="$class_admin_page.html" title="Manages the store catalog in admin mode." alt="" coords="218,5,306,32"/>
+<area shape="poly" id="edge8_Node000000_Node000001" title=" " alt="" coords="96,193,140,120,172,79,208,42,229,30,225,34,211,46,176,82,144,123,101,196"/>
+<area shape="rect" id="Node000002" href="$class_cart_panel.html" title="Displays the shopping cart." alt="" coords="223,56,302,83"/>
+<area shape="poly" id="edge9_Node000000_Node000002" title=" " alt="" coords="103,194,149,144,208,93,230,81,227,85,211,97,153,148,107,198"/>
+<area shape="rect" id="Node000003" href="$class_catalog_page.html" title="Displays the product catalog and cart." alt="" coords="214,107,310,133"/>
+<area shape="poly" id="edge10_Node000000_Node000003" title=" " alt="" coords="117,197,208,143,234,132,230,136,211,148,121,202"/>
+<area shape="rect" id="Node000004" href="$class_order_page.html" title="Displays the order before payment." alt="" coords="221,157,304,184"/>
+<area shape="poly" id="edge11_Node000000_Node000004" title=" " alt="" coords="147,201,222,181,218,184,149,205"/>
+<area shape="rect" id="Node000005" href="$class_payment_page.html" title="Displays the simulated payment screen." alt="" coords="211,208,314,235"/>
+<area shape="poly" id="edge12_Node000000_Node000005" title=" " alt="" coords="176,219,212,220,208,223,178,224"/>
+<area shape="rect" id="Node000006" href="$class_product_card.html" title="Displays a catalog product." alt="" coords="215,259,310,285"/>
+<area shape="poly" id="edge13_Node000000_Node000006" title=" " alt="" coords="147,237,217,258,213,260,148,242"/>
+<area shape="rect" id="Node000007" href="$class_receipt_page.html" title="Displays a completed purchase receipt." alt="" coords="214,309,310,336"/>
+<area shape="poly" id="edge14_Node000000_Node000007" title=" " alt="" coords="119,241,211,295,235,309,229,309,208,300,119,246"/>
+<area shape="rect" id="Node000008" href="$class_success_page.html" title="Displays the successful purchase screen." alt="" coords="211,360,314,387"/>
+<area shape="poly" id="edge15_Node000000_Node000008" title=" " alt="" coords="106,244,153,295,211,346,231,359,226,359,208,350,149,298,105,249"/>
+<area shape="rect" id="Node000009" href="$class_welcome_page.html" title="Displays the welcome screen." alt="" coords="210,411,315,437"/>
+<area shape="poly" id="edge16_Node000000_Node000009" title=" " alt="" coords="99,246,144,320,176,360,211,397,230,411,224,410,208,401,172,364,140,323,97,251"/>
+</map>

@@ -1,0 +1,21 @@
+<map id="frontend/utils/Ui.h" name="frontend/utils/Ui.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="828,5,952,32"/>
+<area shape="rect" id="Node000002" href="$_shop_application_8cpp.html" title=" " alt="" coords="5,88,197,115"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="810,25,545,47,378,63,209,83,164,90,163,85,209,77,377,57,545,41,815,24"/>
+<area shape="rect" id="Node000003" href="$_cart_panel_8cpp.html" title=" " alt="" coords="221,80,365,123"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="810,27,615,49,377,83,366,85,365,80,377,77,614,44,815,26"/>
+<area shape="rect" id="Node000004" href="$_product_card_8cpp.html" title=" " alt="" coords="389,80,533,123"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="816,32,546,83,534,85,533,80,544,77,810,32"/>
+<area shape="rect" id="Node000005" href="$_admin_page_8cpp.html" title=" " alt="" coords="557,88,760,115"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="843,37,695,90,694,85,837,38"/>
+<area shape="rect" id="Node000006" href="$_catalog_page_8cpp.html" title=" " alt="" coords="785,88,996,115"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="892,46,892,90,888,86,888,50"/>
+<area shape="rect" id="Node000007" href="$_order_page_8cpp.html" title=" " alt="" coords="1020,88,1219,115"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="941,35,1086,88,1081,87,940,40"/>
+<area shape="rect" id="Node000008" href="$_payment_page_8cpp.html" title=" " alt="" coords="1242,88,1461,115"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="968,31,1282,87,1276,87,968,36"/>
+<area shape="rect" id="Node000009" href="$_receipt_page_8cpp.html" title=" " alt="" coords="1485,88,1696,115"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="968,24,1195,45,1473,77,1524,88,1518,87,1473,83,1195,50,968,29"/>
+<area shape="rect" id="Node000010" href="$_success_page_8cpp.html" title=" " alt="" coords="1720,88,1938,115"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="968,21,1291,40,1499,56,1708,77,1762,88,1757,87,1707,83,1498,61,1291,45,968,26"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="Discount" name="Discount">
+<area shape="rect" id="Node000001" title="Base class for discounts." alt="" coords="192,5,284,181"/>
+<area shape="rect" id="Node000002" href="$class_loyalty_card_discount.html" title="Calculates a loyalty card discount." alt="" coords="5,272,138,363"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,170,107,274,102,271,185,166"/>
+<area shape="rect" id="Node000003" href="$class_promo_code_discount.html" title="Calculates a promo code discount." alt="" coords="162,229,315,405"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="240,194,241,231,236,229,237,198"/>
+<area shape="rect" id="Node000004" href="$class_quantity_discount.html" title="Calculates a discount based on product quantity." alt="" coords="338,251,472,384"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="294,165,359,251,353,251,292,170"/>
+</map>

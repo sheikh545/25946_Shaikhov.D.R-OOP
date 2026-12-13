@@ -1,0 +1,5 @@
+<map id="CardPayment" name="CardPayment">
+<area shape="rect" id="Node000001" title="Simulates payment by card." alt="" coords="5,165,117,256"/>
+<area shape="rect" id="Node000002" href="$class_payment.html" title="Base class for payment methods." alt="" coords="9,5,114,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,130,64,166,59,165,60,135"/>
+</map>

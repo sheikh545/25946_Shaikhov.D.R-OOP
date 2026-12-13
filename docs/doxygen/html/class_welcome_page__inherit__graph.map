@@ -1,0 +1,5 @@
+<map id="WelcomePage" name="WelcomePage">
+<area shape="rect" id="Node000001" title="Displays the welcome screen." alt="" coords="18,123,139,256"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,151,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,87,81,124,76,123,77,92"/>
+</map>

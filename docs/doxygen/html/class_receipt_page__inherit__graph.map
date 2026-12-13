@@ -1,0 +1,5 @@
+<map id="ReceiptPage" name="ReceiptPage">
+<area shape="rect" id="Node000001" title="Displays a completed purchase receipt." alt="" coords="15,123,141,341"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,151,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,87,81,123,76,123,78,92"/>
+</map>
