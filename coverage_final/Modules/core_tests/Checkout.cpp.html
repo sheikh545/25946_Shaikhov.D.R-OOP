@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>Checkout.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#include "Checkout.h"
+#include "ShopException.h"
+#include "Database.h"
+#include &lt;QDateTime&gt;
+#include &lt;QString&gt;
+
+<span style = "background-color:#dfd">Checkout::Checkout(Inventory&amp; inventory) : inventory(inventory), database(inventory.getDatabase()), quantity_discount(1, "Quantity discount"), loyalty_card(5, "Loyalty card") {}</span>
+
+std::vector&lt;Product&gt; Checkout::searchProducts( const std::string&amp; query, const std::string&amp; category) const
+<span style = "background-color:#dfd">{
+    return inventory.searchProducts(query, category);
+}</span>
+
+void Checkout::addProduct(int id, int quantity)
+<span style = "background-color:#dfd">{
+    Product product = inventory.getProduct(id);</span>
+
+<span style = "background-color:#dfd">    int available = inventory.getStock(id);</span>
+
+<span style = "background-color:#dfd">    cart.addProduct(product, quantity, available);</span>
+
+<span style = "background-color:#dfd">    checkPromoCompatibility();
+}</span>
+void Checkout::addBarcode(const std::string&amp; barcode, int quantity)
+<span style = "background-color:#dfd">{
+    Product product = inventory.findBarcode(barcode);</span>
+
+<span style = "background-color:#dfd">    addProduct(product.getId(), quantity);
+}</span>
+
+void Checkout::removeProduct(int id)
+<span style = "background-color:#dfd">{
+    cart.removeProduct(id);
+}</span>
+
+void Checkout::changeQuantity(int id, int quantity)
+<span style = "background-color:#dfd">{
+    int available = inventory.getStock(id);</span>
+
+<span style = "background-color:#dfd">    cart.changeQuantity(id, quantity, available);</span>
+
+<span style = "background-color:#dfd">    checkPromoCompatibility();
+}</span>
+
+const Cart&amp; Checkout::getCart() const
+<span style = "background-color:#dfd">{
+    return cart;
+}</span>
+
+void Checkout::clearCart()
+<span style = "background-color:#dfd">{
+    cart.clear();</span>
+
+<span style = "background-color:#dfd">    removePromoCode();</span>
+
+<span style = "background-color:#dfd">    deactivateLoyaltyCard();
+}</span>
+
+void Checkout::applyPromoCode(const std::string&amp; code)
+<span style = "background-color:#dfd">{
+    if (quantity_discount.isApplicable(cart))
+        throw ShopException("Promo code cannot be combined with quantity discount");</span>
+
+<span style = "background-color:#dfd">    database.findPromoCode(code);</span>
+
+<span style = "background-color:#dfd">    active_promo_code = code;
+}</span>
+
+void Checkout::removePromoCode()
+<span style = "background-color:#dfd">{
+    active_promo_code.clear();
+}</span>
+
+const std::string&amp; Checkout::getActivePromoCode() const
+<span style = "background-color:#dfd">{
+    return active_promo_code;
+}</span>
+
+void Checkout::activateLoyaltyCard()
+<span style = "background-color:#dfd">{
+    loyalty_card_active = true;
+}</span>
+
+void Checkout::deactivateLoyaltyCard()
+<span style = "background-color:#dfd">{
+    loyalty_card_active = false;
+}</span>
+
+bool Checkout::isLoyaltyCardActive() const
+<span style = "background-color:#dfd">{
+    return loyalty_card_active;
+}</span>
+
+Quote Checkout::calculateQuote() const
+<span style = "background-color:#dfd">{
+    Quote quote{};</span>
+
+<span style = "background-color:#dfd">    quote.subtotal = cart.calculateTotal();</span>
+
+<span style = "background-color:#dfd">    quote.quantityDiscount = quantity_discount.calculate(cart);</span>
+
+<span style = "background-color:#dfd">    quote.promoDiscount = 0;
+    quote.loyaltyDiscount = 0;</span>
+
+<span style = "background-color:#dfd">    quote.promoCode = "";
+    quote.loyaltyCardActive = isLoyaltyCardActive();</span>
+
+<span style = "background-color:#dfd">    if (!active_promo_code.empty() &amp;&amp; !quantity_discount.isApplicable(cart))</span>
+    {
+<span style = "background-color:#dfd">        PromoCodeDiscount promo = database.findPromoCode(active_promo_code);</span>
+
+<span style = "background-color:#dfd">        quote.promoDiscount = promo.calculate(cart);
+        quote.promoCode = active_promo_code;
+    }</span>
+
+<span style = "background-color:#dfd">    if (quote.loyaltyCardActive)</span>
+    {
+<span style = "background-color:#dfd">        quote.loyaltyDiscount = loyalty_card.calculate(cart);</span>
+    }
+
+<span style = "background-color:#dfd">    const long long max_discount = quote.subtotal / 4;</span>
+
+<span style = "background-color:#dfd">    long long remaining_discount = max_discount - quote.quantityDiscount - quote.promoDiscount;</span>
+
+<span style = "background-color:#dfd">    if (quote.loyaltyDiscount &gt; remaining_discount)
+        quote.loyaltyDiscount = remaining_discount;</span>
+
+<span style = "background-color:#dfd">    quote.totalDiscount = quote.quantityDiscount + quote.promoDiscount + quote.loyaltyDiscount;</span>
+
+<span style = "background-color:#dfd">    quote.total = quote.subtotal - quote.totalDiscount;</span>
+
+<span style = "background-color:#dfd">    return quote;
+}</span>
+
+void Checkout::validateCart() const
+<span style = "background-color:#dfd">{
+    if (cart.empty())
+        throw ShopException("Cart is empty");</span>
+
+<span style = "background-color:#dfd">    for (const CartItem&amp; item : cart.getItems())</span>
+    {
+<span style = "background-color:#dfd">        int id = item.getProduct().getId();</span>
+
+<span style = "background-color:#dfd">        Product current_product = inventory.getProduct(id);</span>
+
+<span style = "background-color:#dfd">        int available = inventory.getStock(id);</span>
+
+<span style = "background-color:#dfd">        if (item.getQuantity() &gt; available)
+            throw ShopException("Not enough products in stock");</span>
+
+<span style = "background-color:#dfd">        if (item.getProduct().getPrice() != current_product.getPrice())
+            throw ShopException("Product price has changed");
+    }
+}</span>
+
+void Checkout::validateQuote(const Quote&amp; expected, const Quote&amp; current) const
+<span style = "background-color:#dfd">{</span>
+    if (expected.subtotal != current.subtotal || expected.quantityDiscount != current.quantityDiscount || expected.promoDiscount != current.promoDiscount || expected.loyaltyDiscount != current.loyaltyDiscount ||
+<span style = "background-color:#dfd">        expected.totalDiscount != current.totalDiscount || expected.total != current.total || expected.promoCode != current.promoCode || expected.loyaltyCardActive != current.loyaltyCardActive)</span>
+    {
+<span style = "background-color:#dfd">        throw ShopException("Purchase quote has changed");</span>
+    }
+<span style = "background-color:#dfd">}</span>
+
+Receipt Checkout::completePurchase(const Payment&amp; payment, const Quote&amp; expected_quote)
+<span style = "background-color:#dfd">{
+    validateCart();</span>
+
+<span style = "background-color:#dfd">    Quote current_quote = calculateQuote();</span>
+
+<span style = "background-color:#dfd">    validateQuote(expected_quote, current_quote);</span>
+
+<span style = "background-color:#dfd">    PaymentResult result = payment.pay(current_quote.total);</span>
+
+<span style = "background-color:#dfd">    if (!result.success)
+        throw ShopException("Payment failed: " + result.error);</span>
+
+<span style = "background-color:#dfd">    if (result.paid != current_quote.total)
+        throw ShopException("Invalid payment amount");</span>
+
+<span style = "background-color:#dfd">    std::string date = QDateTime::currentDateTime().toString("dd.MM.yyyy HH:mm:ss").toStdString();</span>
+
+<span style = "background-color:#dfd">    Receipt receipt = database.commitPurchase(cart, current_quote, result, date);</span>
+
+<span style = "background-color:#dfd">    clearCart();</span>
+
+<span style = "background-color:#dfd">    return receipt;
+}</span>
+
+void Checkout::checkPromoCompatibility()
+<span style = "background-color:#dfd">{
+    if (quantity_discount.isApplicable(cart))
+        removePromoCode();
+}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="https://github.com/OpenCppCoverage/OpenCppCoverage/releases">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

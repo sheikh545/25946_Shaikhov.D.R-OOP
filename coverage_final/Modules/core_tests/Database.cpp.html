@@ -1,0 +1,754 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>Database.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#include "Database.h"
+#include "ShopException.h"
+#include &lt;QDebug&gt;
+#include &lt;QCoreApplication&gt;
+#include &lt;QSqlQuery&gt;
+#include &lt;QSqlError&gt;
+#include &lt;QUuid&gt;
+#include &lt;QVariant&gt;
+#include &lt;limits&gt;
+
+<span style = "background-color:#dfd">Database::Database(const std::string&amp; path) : connection_name(QUuid::createUuid().toString(QUuid::WithoutBraces))
+{
+    if (path.empty())
+        throw ShopException("Database path cannot be empty");</span>
+
+<span style = "background-color:#dfd">    if (!QCoreApplication::instance())</span>
+<span style = "background-color:#fdd">        throw ShopException("QCoreApplication is not initialized");</span>
+
+<span style = "background-color:#dfd">    if (!QSqlDatabase::isDriverAvailable("QSQLITE"))</span>
+<span style = "background-color:#fdd">        throw ShopException("SQLite driver is not available");</span>
+
+    try
+    {
+<span style = "background-color:#dfd">        QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE", connection_name);</span>
+
+<span style = "background-color:#dfd">        db.setDatabaseName(QString::fromStdString(path));
+        db.setConnectOptions("QSQLITE_BUSY_TIMEOUT=5000");</span>
+
+<span style = "background-color:#dfd">        if (!db.open())
+            throw ShopException("Cannot open database: " + db.lastError().text().toStdString());</span>
+
+<span style = "background-color:#dfd">        execute("PRAGMA foreign_keys = ON");
+    }</span>
+    catch (...)
+<span style = "background-color:#dfd">    {
+        QSqlDatabase::removeDatabase(connection_name);</span>
+
+<span style = "background-color:#dfd">        throw;</span>
+<span style = "background-color:#fdd">    }</span>
+<span style = "background-color:#dfd">}</span>
+
+Database::~Database()
+<span style = "background-color:#dfd">{
+    QSqlDatabase::removeDatabase(connection_name);
+}</span>
+
+QSqlDatabase Database::connection() const
+<span style = "background-color:#dfd">{
+    QSqlDatabase db = QSqlDatabase::database(connection_name, false);</span>
+
+<span style = "background-color:#dfd">    if (!db.isOpen())
+        throw ShopException("Database is not open");</span>
+
+<span style = "background-color:#dfd">    return db;
+}</span>
+
+bool Database::isOpen() const
+<span style = "background-color:#dfd">{
+    return QSqlDatabase::database(connection_name, false).isOpen();
+}</span>
+
+void Database::execute(const QString&amp; sql) const
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    if (!query.exec(sql))
+        throw ShopException("SQL error: " + query.lastError().text().toStdString());
+}</span>
+
+void Database::initialize()
+<span style = "background-color:#dfd">{
+    QSqlDatabase db = connection();</span>
+
+<span style = "background-color:#dfd">    if (!db.transaction())
+        throw ShopException("Cannot start transaction: " + db.lastError().text().toStdString());</span>
+
+    try
+    {
+<span style = "background-color:#dfd">        execute(R"( CREATE TABLE IF NOT EXISTS products </span>
+                (
+                id INTEGER PRIMARY KEY CHECK (id BETWEEN 1 AND 2147483647), name TEXT NOT NULL CHECK (length(name) &gt; 0), category TEXT NOT NULL CHECK (length(category) &gt; 0), price INTEGER NOT NULL CHECK (price &gt; 0),
+                barcode TEXT NOT NULL UNIQUE CHECK (length(barcode) &gt; 0)
+                ) STRICT;)");
+
+<span style = "background-color:#dfd">        execute(R"(CREATE TABLE IF NOT EXISTS inventory</span>
+            (
+                product_id INTEGER PRIMARY KEY, quantity INTEGER NOT NULL CHECK (quantity BETWEEN 0 AND 2147483647), FOREIGN KEY (product_id) REFERENCES products(id)
+            ) STRICT;)");
+
+<span style = "background-color:#dfd">        execute(R"(CREATE TABLE IF NOT EXISTS discounts</span>
+            (
+                id INTEGER PRIMARY KEY CHECK (id BETWEEN 1 AND 2147483647), name TEXT NOT NULL CHECK (length(name) &gt; 0), type TEXT NOT NULL CHECK (type = 'PromoCode'), 
+                code TEXT NOT NULL UNIQUE CHECK (length(code) &gt; 0), amount INTEGER NOT NULL CHECK (amount IN (10000, 50000, 100000))
+            ) STRICT;)");
+
+<span style = "background-color:#dfd">        execute(R"( CREATE TABLE IF NOT EXISTS receipts</span>
+            (
+                id INTEGER PRIMARY KEY AUTOINCREMENT CHECK (id BETWEEN 1 AND 2147483647), date TEXT NOT NULL CHECK (length(date) &gt; 0),
+                subtotal INTEGER NOT NULL CHECK (subtotal &gt; 0), quantity_discount INTEGER NOT NULL CHECK (quantity_discount &gt;= 0),
+                promo_discount INTEGER NOT NULL CHECK (promo_discount &gt;= 0), loyalty_discount INTEGER NOT NULL CHECK (loyalty_discount &gt;= 0), 
+                total_discount INTEGER NOT NULL CHECK (total_discount BETWEEN 0 AND subtotal), total INTEGER NOT NULL CHECK (total &gt; 0),
+                promo_code TEXT NOT NULL DEFAULT '', loyalty_card_active INTEGER NOT NULL CHECK (loyalty_card_active IN (0, 1)),
+                payment_method TEXT NOT NULL CHECK (payment_method IN ('Card', 'QR')), paid INTEGER NOT NULL CHECK (paid = total),
+                CHECK (quantity_discount &lt;= total_discount), CHECK (promo_discount &lt;= total_discount - quantity_discount), CHECK (loyalty_discount = total_discount - quantity_discount - promo_discount),
+                CHECK (total = subtotal - total_discount), CHECK (promo_code &lt;&gt; '' OR promo_discount = 0), CHECK (loyalty_card_active = 1 OR loyalty_discount = 0)
+            ) STRICT;)");
+
+<span style = "background-color:#dfd">        execute(R"( CREATE TABLE IF NOT EXISTS receipt_items</span>
+            (
+                id INTEGER PRIMARY KEY, receipt_id INTEGER NOT NULL, product_id INTEGER NOT NULL CHECK (product_id BETWEEN 1 AND 2147483647), name TEXT NOT NULL CHECK (length(name) &gt; 0), category TEXT NOT NULL CHECK (length(category) &gt; 0), 
+                price INTEGER NOT NULL CHECK (price &gt; 0), barcode TEXT NOT NULL CHECK (length(barcode) &gt; 0), quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 2147483647), 
+                UNIQUE (receipt_id, product_id), FOREIGN KEY (receipt_id) REFERENCES receipts(id)
+            ) STRICT;)");
+
+<span style = "background-color:#dfd">        execute(R"( CREATE TABLE IF NOT EXISTS seed_history</span>
+            ( name TEXT PRIMARY KEY NOT NULL ) STRICT;)");
+
+<span style = "background-color:#dfd">        if (!db.commit())</span>
+<span style = "background-color:#fdd">            throw ShopException("Cannot commit transaction: " + db.lastError().text().toStdString());</span>
+    }
+    catch (...)
+<span style = "background-color:#dfd">    {
+        if (!db.rollback())</span>
+<span style = "background-color:#fdd">            qWarning() &lt;&lt; "Rollback failed:" &lt;&lt; db.lastError().text();</span>
+
+<span style = "background-color:#dfd">        throw;</span>
+<span style = "background-color:#fdd">    }</span>
+<span style = "background-color:#dfd">}</span>
+
+void Database::prepare(QSqlQuery&amp; query, const QString&amp; sql)
+<span style = "background-color:#dfd">{
+    if (!query.prepare(sql))
+        throw ShopException("SQL preparation error: " + query.lastError().text().toStdString());
+}</span>
+
+void Database::executePrepared(QSqlQuery&amp; query)
+<span style = "background-color:#dfd">{
+    if (!query.exec())
+        throw ShopException("SQL execution error: " + query.lastError().text().toStdString());
+}</span>
+
+bool Database::nextRow(QSqlQuery&amp; query)
+<span style = "background-color:#dfd">{
+    bool found = query.next();</span>
+
+<span style = "background-color:#dfd">    if (!found &amp;&amp; query.lastError().isValid())</span>
+<span style = "background-color:#fdd">        throw ShopException("SQL reading error: " + query.lastError().text().toStdString());</span>
+
+<span style = "background-color:#dfd">    return found;
+}</span>
+
+Product Database::readProduct(const QSqlQuery&amp; query)
+<span style = "background-color:#dfd">{
+    int id = query.value(0).toInt();
+    std::string name = query.value(1).toString().toStdString();
+    std::string category = query.value(2).toString().toStdString();
+    long long price = query.value(3).toLongLong();
+    std::string barcode = query.value(4).toString().toStdString();</span>
+
+<span style = "background-color:#dfd">    return Product(id, name, category, price, barcode);
+}</span>
+
+void Database::addProduct(const Product&amp; product, int quantity)
+<span style = "background-color:#dfd">{
+    if (quantity &lt; 0)
+        throw ShopException("Invalid stock quantity");</span>
+
+<span style = "background-color:#dfd">    QSqlDatabase db = connection();</span>
+
+<span style = "background-color:#dfd">    if (!db.transaction())
+        throw ShopException("Cannot start transaction: " + db.lastError().text().toStdString());</span>
+
+    try
+    {
+<span style = "background-color:#dfd">        insertProduct(product, quantity);</span>
+
+<span style = "background-color:#dfd">        if (!db.commit())
+            throw ShopException("Cannot commit transaction: " + db.lastError().text().toStdString());</span>
+    }
+    catch (...)
+<span style = "background-color:#dfd">    {
+        if (!db.rollback())
+            qWarning() &lt;&lt; "Rollback failed:" &lt;&lt; db.lastError().text();</span>
+
+<span style = "background-color:#dfd">        throw;</span>
+<span style = "background-color:#fdd">    }</span>
+<span style = "background-color:#dfd">}</span>
+
+void Database::insertProduct(const Product&amp; product, int quantity)
+<span style = "background-color:#dfd">{</span>
+    {
+<span style = "background-color:#dfd">        QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">        prepare(query, "INSERT INTO products (id, name, category, price, barcode) VALUES (:id, :name, :category, :price, :barcode)");</span>
+
+<span style = "background-color:#dfd">        query.bindValue(":id", product.getId());
+        query.bindValue(":name", QString::fromStdString(product.getName()));
+        query.bindValue(":category", QString::fromStdString(product.getCategory()));
+        query.bindValue(":price", product.getPrice());
+        query.bindValue(":barcode", QString::fromStdString(product.getBarcode()));</span>
+
+<span style = "background-color:#dfd">        executePrepared(query);
+    }</span>
+
+    {
+<span style = "background-color:#dfd">        QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">        prepare(query, "INSERT INTO inventory (product_id, quantity) VALUES (:id, :quantity)");</span>
+
+<span style = "background-color:#dfd">        query.bindValue(":id", product.getId());
+        query.bindValue(":quantity", quantity);</span>
+
+<span style = "background-color:#dfd">        executePrepared(query);
+    }
+}</span>
+
+
+void Database::updateProduct(const Product&amp; product)
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, "UPDATE products SET name = :name, category = :category, price = :price, barcode = :barcode WHERE id = :id");</span>
+
+<span style = "background-color:#dfd">    query.bindValue(":id", product.getId());
+    query.bindValue(":name", QString::fromStdString(product.getName()));
+    query.bindValue(":category", QString::fromStdString(product.getCategory()));
+    query.bindValue(":price", product.getPrice());
+    query.bindValue(":barcode", QString::fromStdString(product.getBarcode()));</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    if (query.numRowsAffected() == 0)
+        throw ShopException("Product not found");
+}</span>
+
+Product Database::getProduct(int id) const
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, "SELECT id, name, category, price, barcode FROM products WHERE id = :id");</span>
+
+<span style = "background-color:#dfd">    query.bindValue(":id", id);</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    if (!nextRow(query))
+        throw ShopException("Product not found");</span>
+
+<span style = "background-color:#dfd">    return readProduct(query);
+}</span>
+
+Product Database::findBarcode(const std::string&amp; barcode) const
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, "SELECT id, name, category, price, barcode FROM products WHERE barcode = :barcode");</span>
+
+<span style = "background-color:#dfd">    query.bindValue(":barcode", QString::fromStdString(barcode));</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    if (!nextRow(query))
+        throw ShopException("Product not found");</span>
+
+<span style = "background-color:#dfd">    return readProduct(query);
+}</span>
+
+std::vector&lt;Product&gt; Database::searchProducts(const std::string&amp; search, const std::string&amp; category) const
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());
+    QString sql = "SELECT id, name, category, price, barcode FROM products WHERE 1 = 1";</span>
+
+<span style = "background-color:#dfd">    if (!search.empty())
+        sql += " AND instr(name, :search) &gt; 0";</span>
+
+<span style = "background-color:#dfd">    if (!category.empty())
+        sql += " AND category = :category";</span>
+
+<span style = "background-color:#dfd">    sql += " ORDER BY id";</span>
+
+<span style = "background-color:#dfd">    prepare(query, sql);</span>
+
+<span style = "background-color:#dfd">    if (!search.empty())
+        query.bindValue(":search", QString::fromStdString(search));</span>
+
+<span style = "background-color:#dfd">    if (!category.empty())
+        query.bindValue(":category", QString::fromStdString(category));</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    std::vector&lt;Product&gt; products;</span>
+
+<span style = "background-color:#dfd">    while (nextRow(query))</span>
+    {
+<span style = "background-color:#dfd">        products.push_back(readProduct(query));
+    }</span>
+
+<span style = "background-color:#dfd">    return products;
+}</span>
+
+int Database::getStock(int id) const
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, "SELECT quantity FROM inventory WHERE product_id = :id");</span>
+
+<span style = "background-color:#dfd">    query.bindValue(":id", id);</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    if (!nextRow(query))
+        throw ShopException("Product not found");</span>
+
+<span style = "background-color:#dfd">    return query.value(0).toInt();
+}</span>
+
+void Database::setStock(int id, int quantity)
+<span style = "background-color:#dfd">{
+    if (quantity &lt; 0)
+        throw ShopException("Invalid stock quantity");</span>
+
+<span style = "background-color:#dfd">    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, "UPDATE inventory SET quantity = :quantity WHERE product_id = :id");</span>
+
+<span style = "background-color:#dfd">    query.bindValue(":id", id);
+    query.bindValue(":quantity", quantity);</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    if (query.numRowsAffected() == 0)
+        throw ShopException("Product not found");
+}</span>
+
+PromoCodeDiscount Database::readPromoCode(const QSqlQuery&amp; query)
+<span style = "background-color:#dfd">{
+    int id = query.value(0).toInt();
+    std::string name = query.value(1).toString().toStdString();
+    std::string code = query.value(2).toString().toStdString();
+    long long amount = query.value(3).toLongLong();</span>
+
+<span style = "background-color:#dfd">    return PromoCodeDiscount(id, name, code, amount);
+}</span>
+
+void Database::seedDefaultPromoCodes()
+<span style = "background-color:#dfd">{
+    execute(R"(INSERT INTO discounts (id, name, type, code, amount)</span>
+        VALUES (2, 'Promo 100', 'PromoCode', 'SHOP100', 10000), (3, 'Promo 500', 'PromoCode', 'SHOP500', 50000), (4, 'Promo 1000', 'PromoCode', 'SHOP1000', 100000) ON CONFLICT(code) DO NOTHING;
+    )");
+<span style = "background-color:#dfd">}</span>
+
+void Database::addPromoCode(const PromoCodeDiscount&amp; promo)
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, "INSERT INTO discounts (id, name, type, code, amount) VALUES (:id, :name, 'PromoCode', :code, :amount)");</span>
+
+<span style = "background-color:#dfd">    query.bindValue(":id", promo.getId());
+    query.bindValue(":name", QString::fromStdString(promo.getName()));
+    query.bindValue(":code", QString::fromStdString(promo.getCode()));
+    query.bindValue(":amount", promo.getAmount());</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);
+}</span>
+
+PromoCodeDiscount Database::findPromoCode(const std::string&amp; code) const
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, "SELECT id, name, code, amount FROM discounts WHERE code = :code AND type = 'PromoCode'");</span>
+
+<span style = "background-color:#dfd">    query.bindValue(":code", QString::fromStdString(code));</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    if (!nextRow(query))
+        throw ShopException("Promo code not found");</span>
+
+<span style = "background-color:#dfd">    return readPromoCode(query);
+}</span>
+
+std::vector&lt;PromoCodeDiscount&gt; Database::getPromoCodes() const
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, "SELECT id, name, code, amount FROM discounts WHERE type = 'PromoCode' ORDER BY id");</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    std::vector&lt;PromoCodeDiscount&gt; promos;</span>
+
+<span style = "background-color:#dfd">    while (nextRow(query))</span>
+    {
+<span style = "background-color:#dfd">        promos.push_back(readPromoCode(query));
+    }</span>
+
+<span style = "background-color:#dfd">    return promos;
+}</span>
+
+Receipt Database::insertReceipt(const Cart&amp; cart, const Quote&amp; quote, const PaymentResult&amp; payment, const std::string&amp; date)
+<span style = "background-color:#dfd">{
+    if (quote.totalDiscount &gt; quote.subtotal / 4)
+        throw ShopException("Total discount exceeds 25 percent");</span>
+
+<span style = "background-color:#dfd">    if (quote.quantityDiscount &gt; 0 &amp;&amp; (quote.promoDiscount &gt; 0 || !quote.promoCode.empty()))
+        throw ShopException("Incompatible discounts");</span>
+
+<span style = "background-color:#dfd">    QSqlDatabase db = connection();</span>
+
+<span style = "background-color:#dfd">    int receipt_id = 0;</span>
+
+    {
+<span style = "background-color:#dfd">        QSqlQuery query(db);</span>
+
+<span style = "background-color:#dfd">        prepare(query, R"( INSERT INTO receipts</span>
+            (date, subtotal, quantity_discount, promo_discount, loyalty_discount, total_discount, total, promo_code, loyalty_card_active, payment_method, paid )
+            VALUES
+            ( :date, :subtotal, :quantity_discount, :promo_discount, :loyalty_discount, :total_discount, :total, :promo_code, :loyalty_card_active, :payment_method, :paid))");
+
+<span style = "background-color:#dfd">        query.bindValue(":date", QString::fromStdString(date));
+        query.bindValue(":subtotal", quote.subtotal);
+        query.bindValue(":quantity_discount", quote.quantityDiscount);
+        query.bindValue(":promo_discount", quote.promoDiscount);
+        query.bindValue(":loyalty_discount", quote.loyaltyDiscount);
+        query.bindValue(":total_discount", quote.totalDiscount);
+        query.bindValue(":total", quote.total);
+        query.bindValue(":promo_code", QString::fromStdString(quote.promoCode));
+        query.bindValue(":loyalty_card_active", static_cast&lt;int&gt;(quote.loyaltyCardActive));
+        query.bindValue(":payment_method", QString::fromStdString(payment.method));
+        query.bindValue(":paid", payment.paid);</span>
+
+<span style = "background-color:#dfd">        executePrepared(query);</span>
+
+<span style = "background-color:#dfd">        bool ok = false;</span>
+
+<span style = "background-color:#dfd">        long long generated_id = query.lastInsertId().toLongLong(&amp;ok);</span>
+
+<span style = "background-color:#dfd">        if (!ok || generated_id &lt;= 0 || generated_id &gt; std::numeric_limits&lt;int&gt;::max())</span>
+<span style = "background-color:#fdd">            throw ShopException("Invalid generated receipt ID");</span>
+
+<span style = "background-color:#dfd">        receipt_id = static_cast&lt;int&gt;(generated_id);
+    }</span>
+
+<span style = "background-color:#dfd">    Receipt receipt(receipt_id, date, cart, quote, payment);</span>
+
+<span style = "background-color:#dfd">    for (const CartItem&amp; item : receipt.getItems())</span>
+    {
+<span style = "background-color:#dfd">        const Product&amp; product = item.getProduct();</span>
+
+<span style = "background-color:#dfd">        QSqlQuery query(db);</span>
+
+<span style = "background-color:#dfd">        prepare(query, R"( INSERT INTO receipt_items</span>
+            ( receipt_id, product_id, name, category, price, barcode, quantity )
+            VALUES
+            ( :receipt_id, :product_id, :name, :category, :price, :barcode, :quantity ) )");
+
+<span style = "background-color:#dfd">        query.bindValue(":receipt_id", receipt_id);
+        query.bindValue(":product_id", product.getId());
+        query.bindValue(":name", QString::fromStdString(product.getName()));
+        query.bindValue(":category", QString::fromStdString(product.getCategory()));
+        query.bindValue(":price", product.getPrice());
+        query.bindValue(":barcode", QString::fromStdString(product.getBarcode()));
+        query.bindValue(":quantity", item.getQuantity());</span>
+
+<span style = "background-color:#dfd">        executePrepared(query);
+    }</span>
+
+<span style = "background-color:#dfd">    return receipt;
+}</span>
+
+
+Cart Database::readReceiptItems(int receipt_id) const
+<span style = "background-color:#dfd">{
+    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, R"( SELECT product_id, name, category, price, barcode, quantity FROM receipt_items WHERE receipt_id = :receipt_id ORDER BY id)");</span>
+
+<span style = "background-color:#dfd">    query.bindValue(":receipt_id", receipt_id);</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    Cart cart;</span>
+
+<span style = "background-color:#dfd">    while (nextRow(query))</span>
+    {
+<span style = "background-color:#dfd">        Product product = readProduct(query);</span>
+
+<span style = "background-color:#dfd">        int quantity = query.value(5).toInt();</span>
+
+<span style = "background-color:#dfd">        cart.addProduct(product, quantity, quantity);
+    }</span>
+
+<span style = "background-color:#dfd">    return cart;
+}</span>
+
+Receipt Database::getReceipt(int id) const
+<span style = "background-color:#dfd">{
+    std::string date;</span>
+
+<span style = "background-color:#dfd">    Quote quote;
+    PaymentResult payment;</span>
+
+    {
+<span style = "background-color:#dfd">        QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">        prepare(query, R"(SELECT  date, subtotal, quantity_discount, promo_discount, loyalty_discount, total_discount, total, promo_code, loyalty_card_active, payment_method, paid</span>
+            FROM receipts WHERE id = :id )");
+
+<span style = "background-color:#dfd">        query.bindValue(":id", id);</span>
+
+<span style = "background-color:#dfd">        executePrepared(query);</span>
+
+<span style = "background-color:#dfd">        if (!nextRow(query))
+            throw ShopException("Receipt not found");</span>
+
+<span style = "background-color:#dfd">        date = query.value(0).toString().toStdString();</span>
+
+<span style = "background-color:#dfd">        quote.subtotal = query.value(1).toLongLong();
+        quote.quantityDiscount = query.value(2).toLongLong();
+        quote.promoDiscount = query.value(3).toLongLong();
+        quote.loyaltyDiscount = query.value(4).toLongLong();
+        quote.totalDiscount = query.value(5).toLongLong();
+        quote.total = query.value(6).toLongLong();
+        quote.promoCode = query.value(7).toString().toStdString();
+        quote.loyaltyCardActive = query.value(8).toBool();</span>
+
+<span style = "background-color:#dfd">        payment.success = true;
+        payment.method = query.value(9).toString().toStdString();
+        payment.paid = query.value(10).toLongLong();
+        payment.error = "";
+    }</span>
+
+<span style = "background-color:#dfd">    Cart cart = readReceiptItems(id);</span>
+
+<span style = "background-color:#dfd">    return Receipt(id, date, cart, quote, payment);
+}</span>
+
+std::vector&lt;Receipt&gt; Database::getReceipts() const
+<span style = "background-color:#dfd">{
+    std::vector&lt;int&gt; receipt_ids;</span>
+
+    {
+<span style = "background-color:#dfd">        QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">        prepare(query, "SELECT id FROM receipts ORDER BY id");</span>
+
+<span style = "background-color:#dfd">        executePrepared(query);</span>
+
+<span style = "background-color:#dfd">        while (nextRow(query))</span>
+        {
+<span style = "background-color:#dfd">            receipt_ids.push_back(query.value(0).toInt());
+        }
+    }</span>
+
+<span style = "background-color:#dfd">    std::vector&lt;Receipt&gt; receipts;</span>
+
+<span style = "background-color:#dfd">    for (int id : receipt_ids)</span>
+    {
+<span style = "background-color:#dfd">        receipts.push_back(getReceipt(id));
+    }</span>
+
+<span style = "background-color:#dfd">    return receipts;
+}</span>
+
+void Database::decreaseStock(int id, int quantity)
+<span style = "background-color:#dfd">{
+    if (quantity &lt;= 0)</span>
+<span style = "background-color:#fdd">        throw ShopException("Invalid quantity");</span>
+
+<span style = "background-color:#dfd">    QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">    prepare(query, "UPDATE inventory SET quantity = quantity - :quantity WHERE product_id = :id AND quantity &gt;= :quantity");</span>
+
+<span style = "background-color:#dfd">    query.bindValue(":id", id);
+    query.bindValue(":quantity", quantity);</span>
+
+<span style = "background-color:#dfd">    executePrepared(query);</span>
+
+<span style = "background-color:#dfd">    if (query.numRowsAffected() != 1)
+        throw ShopException("Not enough products in stock");
+}</span>
+
+Receipt Database::commitPurchase(const Cart&amp; cart, const Quote&amp; quote, const PaymentResult&amp; payment, const std::string&amp; date)
+<span style = "background-color:#dfd">{
+    if (cart.empty())
+        throw ShopException("Cart is empty");</span>
+
+<span style = "background-color:#dfd">    if (!payment.success)
+        throw ShopException("Payment was not successful");</span>
+
+<span style = "background-color:#dfd">    execute("BEGIN IMMEDIATE");</span>
+
+    try
+    {
+<span style = "background-color:#dfd">        for (const CartItem&amp; item : cart.getItems())</span>
+        {
+<span style = "background-color:#dfd">            int id = item.getProduct().getId();</span>
+
+<span style = "background-color:#dfd">            Product current_product = getProduct(id);</span>
+
+<span style = "background-color:#dfd">            if (current_product.getPrice() != item.getProduct().getPrice())
+                throw ShopException("Product price has changed");</span>
+
+<span style = "background-color:#dfd">            decreaseStock(id, item.getQuantity());
+        }</span>
+
+<span style = "background-color:#dfd">        Receipt receipt = insertReceipt(cart, quote, payment, date);</span>
+
+<span style = "background-color:#dfd">        execute("COMMIT");</span>
+
+<span style = "background-color:#dfd">        return receipt;</span>
+    }
+    catch (...)
+<span style = "background-color:#dfd">    {</span>
+        try
+        {
+<span style = "background-color:#dfd">            execute("ROLLBACK");</span>
+        }
+        catch (const std::exception&amp; e)
+<span style = "background-color:#dfd">        {
+            qWarning() &lt;&lt; "Rollback failed:" &lt;&lt; e.what();
+        }</span>
+
+<span style = "background-color:#dfd">        throw;</span>
+<span style = "background-color:#fdd">    }</span>
+<span style = "background-color:#dfd">}</span>
+
+void Database::seedDefaultProducts()
+<span style = "background-color:#dfd">{
+    execute("BEGIN IMMEDIATE");</span>
+
+    try
+    {
+<span style = "background-color:#dfd">        bool initialized = false;</span>
+
+        {
+<span style = "background-color:#dfd">            QSqlQuery query(connection());</span>
+
+<span style = "background-color:#dfd">            prepare(query, "SELECT name FROM seed_history WHERE name = 'default_products_v1'");</span>
+
+<span style = "background-color:#dfd">            executePrepared(query);</span>
+
+<span style = "background-color:#dfd">            initialized = nextRow(query);
+        }</span>
+
+<span style = "background-color:#dfd">        if (!initialized)</span>
+        {
+            struct SeedProduct
+            {
+                Product product;
+                int quantity;
+            };
+
+            const std::vector&lt;SeedProduct&gt; products =
+<span style = "background-color:#dfd">            {</span>
+                // Dairy products
+                {Product(101, "ÐÐ¾Ð»Ð¾ÐºÐ¾ 3,2%, 1 Ð»", "ÐÐ¾Ð»Ð¾ÑÐ½ÑÐµ Ð¿ÑÐ¾Ð´ÑÐºÑÑ", 8999, "2000000001012"), 50},
+                {Product(102, "ÐÐµÑÐ¸Ñ 2,5%, 1 Ð»", "ÐÐ¾Ð»Ð¾ÑÐ½ÑÐµ Ð¿ÑÐ¾Ð´ÑÐºÑÑ", 9499, "2000000001029"), 35},
+                {Product(103, "Ð¡Ð¼ÐµÑÐ°Ð½Ð° 20%, 300 Ð³", "ÐÐ¾Ð»Ð¾ÑÐ½ÑÐµ Ð¿ÑÐ¾Ð´ÑÐºÑÑ", 11999, "2000000001036"), 30},
+                {Product(104, "Ð¢Ð²Ð¾ÑÐ¾Ð³ 5%, 200 Ð³", "ÐÐ¾Ð»Ð¾ÑÐ½ÑÐµ Ð¿ÑÐ¾Ð´ÑÐºÑÑ", 12999, "2000000001043"), 25},
+                {Product(105, "Ð¡ÑÑ ÐÐ°ÑÐ´Ð°, 200 Ð³", "ÐÐ¾Ð»Ð¾ÑÐ½ÑÐµ Ð¿ÑÐ¾Ð´ÑÐºÑÑ", 25999, "2000000001050"), 25},
+                {Product(106, "ÐÐ°ÑÐ»Ð¾ ÑÐ»Ð¸Ð²Ð¾ÑÐ½Ð¾Ðµ, 180 Ð³", "ÐÐ¾Ð»Ð¾ÑÐ½ÑÐµ Ð¿ÑÐ¾Ð´ÑÐºÑÑ", 21999, "2000000001067"), 30},
+
+                // Bread and bakery
+                {Product(201, "Ð¥Ð»ÐµÐ± Ð¿ÑÐµÐ½Ð¸ÑÐ½ÑÐ¹, 400 Ð³", "Ð¥Ð»ÐµÐ± Ð¸ Ð²ÑÐ¿ÐµÑÐºÐ°", 5499, "2000000002019"), 40},
+                {Product(202, "Ð¥Ð»ÐµÐ± ÑÐ¶Ð°Ð½Ð¾Ð¹, 400 Ð³", "Ð¥Ð»ÐµÐ± Ð¸ Ð²ÑÐ¿ÐµÑÐºÐ°", 6499, "2000000002026"), 35},
+                {Product(203, "ÐÐ°Ð³ÐµÑ, 250 Ð³", "Ð¥Ð»ÐµÐ± Ð¸ Ð²ÑÐ¿ÐµÑÐºÐ°", 7999, "2000000002033"), 25},
+                {Product(204, "ÐÑÑÐ°ÑÑÐ°Ð½, 70 Ð³", "Ð¥Ð»ÐµÐ± Ð¸ Ð²ÑÐ¿ÐµÑÐºÐ°", 6999, "2000000002040"), 30},
+                {Product(205, "ÐÑÐ»Ð¾ÑÐºÐ° Ñ ÐºÐ¾ÑÐ¸ÑÐµÐ¹, 100 Ð³", "Ð¥Ð»ÐµÐ± Ð¸ Ð²ÑÐ¿ÐµÑÐºÐ°", 5999, "2000000002057"), 25},
+                {Product(206, "ÐÐ°Ð²Ð°Ñ, 200 Ð³", "Ð¥Ð»ÐµÐ± Ð¸ Ð²ÑÐ¿ÐµÑÐºÐ°", 7499, "2000000002064"), 20},
+
+                // Vegetables and fruits
+                {Product(301, "Ð¯Ð±Ð»Ð¾ÐºÐ¸, 1 ÐºÐ³", "ÐÐ²Ð¾ÑÐ¸ Ð¸ ÑÑÑÐºÑÑ", 14999, "2000000003016"), 40},
+                {Product(302, "ÐÐ°Ð½Ð°Ð½Ñ, 1 ÐºÐ³", "ÐÐ²Ð¾ÑÐ¸ Ð¸ ÑÑÑÐºÑÑ", 13999, "2000000003023"), 40},
+                {Product(303, "ÐÐ¿ÐµÐ»ÑÑÐ¸Ð½Ñ, 1 ÐºÐ³", "ÐÐ²Ð¾ÑÐ¸ Ð¸ ÑÑÑÐºÑÑ", 17999, "2000000003030"), 30},
+                {Product(304, "ÐÐ°ÑÑÐ¾ÑÐµÐ»Ñ, 1 ÐºÐ³", "ÐÐ²Ð¾ÑÐ¸ Ð¸ ÑÑÑÐºÑÑ", 5999, "2000000003047"), 50},
+                {Product(305, "ÐÐ³ÑÑÑÑ, 500 Ð³", "ÐÐ²Ð¾ÑÐ¸ Ð¸ ÑÑÑÐºÑÑ", 12999, "2000000003054"), 25},
+                {Product(306, "Ð¢Ð¾Ð¼Ð°ÑÑ, 500 Ð³", "ÐÐ²Ð¾ÑÐ¸ Ð¸ ÑÑÑÐºÑÑ", 15999, "2000000003061"), 25},
+
+                // Drinks
+                {Product(401, "ÐÐ¾Ð´Ð° Ð¿Ð¸ÑÑÐµÐ²Ð°Ñ, 0,5 Ð»", "ÐÐ°Ð¿Ð¸ÑÐºÐ¸", 3999, "2000000004013"), 100},
+                {Product(402, "ÐÐ¾Ð´Ð° Ð¿Ð¸ÑÑÐµÐ²Ð°Ñ, 1,5 Ð»", "ÐÐ°Ð¿Ð¸ÑÐºÐ¸", 5999, "2000000004020"), 70},
+                {Product(403, "ÐÐ¾Ð»Ð°, 1 Ð»", "ÐÐ°Ð¿Ð¸ÑÐºÐ¸", 11999, "2000000004037"), 50},
+                {Product(404, "Ð¡Ð¾Ðº ÑÐ±Ð»Ð¾ÑÐ½ÑÐ¹, 1 Ð»", "ÐÐ°Ð¿Ð¸ÑÐºÐ¸", 14999, "2000000004044"), 40},
+                {Product(405, "Ð¡Ð¾Ðº Ð°Ð¿ÐµÐ»ÑÑÐ¸Ð½Ð¾Ð²ÑÐ¹, 1 Ð»", "ÐÐ°Ð¿Ð¸ÑÐºÐ¸", 16999, "2000000004051"), 40},
+                {Product(406, "Ð§Ð°Ð¹ ÑÐ¾Ð»Ð¾Ð´Ð½ÑÐ¹, 0,5 Ð»", "ÐÐ°Ð¿Ð¸ÑÐºÐ¸", 8999, "2000000004068"), 50},
+
+                // Grocery
+                {Product(501, "Ð Ð¸Ñ, 900 Ð³", "ÐÐ°ÐºÐ°Ð»ÐµÑ", 11999, "2000000005010"), 40},
+                {Product(502, "ÐÑÐµÑÐºÐ°, 900 Ð³", "ÐÐ°ÐºÐ°Ð»ÐµÑ", 9999, "2000000005027"), 40},
+                {Product(503, "ÐÐ°ÐºÐ°ÑÐ¾Ð½Ñ, 450 Ð³", "ÐÐ°ÐºÐ°Ð»ÐµÑ", 8999, "2000000005034"), 50},
+                {Product(504, "ÐÑÐºÐ°, 1 ÐºÐ³", "ÐÐ°ÐºÐ°Ð»ÐµÑ", 7999, "2000000005041"), 40},
+                {Product(505, "Ð¡Ð°ÑÐ°Ñ, 1 ÐºÐ³", "ÐÐ°ÐºÐ°Ð»ÐµÑ", 8499, "2000000005058"), 50},
+                {Product(506, "ÐÐ°ÑÐ»Ð¾ Ð¿Ð¾Ð´ÑÐ¾Ð»Ð½ÐµÑÐ½Ð¾Ðµ, 1 Ð»", "ÐÐ°ÐºÐ°Ð»ÐµÑ", 14999, "2000000005065"), 35},
+
+                // Sweets and snacks
+                {Product(601, "Ð¨Ð¾ÐºÐ¾Ð»Ð°Ð´ Ð¼Ð¾Ð»Ð¾ÑÐ½ÑÐ¹, 90 Ð³", "Ð¡Ð»Ð°Ð´Ð¾ÑÑÐ¸ Ð¸ ÑÐ½ÐµÐºÐ¸", 11999, "2000000006017"), 50},
+                {Product(602, "Ð¨Ð¾ÐºÐ¾Ð»Ð°Ð´ ÑÑÐ¼Ð½ÑÐ¹, 90 Ð³", "Ð¡Ð»Ð°Ð´Ð¾ÑÑÐ¸ Ð¸ ÑÐ½ÐµÐºÐ¸", 12999, "2000000006024"), 40},
+                {Product(603, "Ð§Ð¸Ð¿ÑÑ, 140 Ð³", "Ð¡Ð»Ð°Ð´Ð¾ÑÑÐ¸ Ð¸ ÑÐ½ÐµÐºÐ¸", 14999, "2000000006031"), 45},
+                {Product(604, "ÐÐµÑÐµÐ½ÑÐµ, 300 Ð³", "Ð¡Ð»Ð°Ð´Ð¾ÑÑÐ¸ Ð¸ ÑÐ½ÐµÐºÐ¸", 10999, "2000000006048"), 35},
+                {Product(605, "ÐÐ°ÑÐ»Ð¸, 200 Ð³", "Ð¡Ð»Ð°Ð´Ð¾ÑÑÐ¸ Ð¸ ÑÐ½ÐµÐºÐ¸", 8999, "2000000006055"), 35},
+                {Product(606, "ÐÐ°ÑÐ¼ÐµÐ»Ð°Ð´, 150 Ð³", "Ð¡Ð»Ð°Ð´Ð¾ÑÑÐ¸ Ð¸ ÑÐ½ÐµÐºÐ¸", 9999, "2000000006062"), 40}
+            };
+
+<span style = "background-color:#dfd">            for (const SeedProduct&amp; entry : products)</span>
+            {
+<span style = "background-color:#dfd">                insertProduct(entry.product, entry.quantity);
+            }</span>
+
+<span style = "background-color:#dfd">            execute("INSERT INTO seed_history (name) VALUES ('default_products_v1')");
+        }</span>
+
+<span style = "background-color:#dfd">        execute("COMMIT");</span>
+    }
+    catch (...)
+<span style = "background-color:#dfd">    {</span>
+        try
+        {
+<span style = "background-color:#dfd">            execute("ROLLBACK");</span>
+        }
+        catch (const std::exception&amp; e)
+<span style = "background-color:#dfd">        {
+            qWarning() &lt;&lt; "Rollback failed:" &lt;&lt; e.what();
+        }</span>
+
+<span style = "background-color:#dfd">        throw;</span>
+<span style = "background-color:#fdd">    }</span>
+<span style = "background-color:#dfd">}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="https://github.com/OpenCppCoverage/OpenCppCoverage/releases">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

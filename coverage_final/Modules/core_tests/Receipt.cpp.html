@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>Receipt.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#include "Receipt.h"
+#include "ShopException.h"
+
+#include &lt;sstream&gt;
+#include &lt;iomanip&gt;
+
+<span style = "background-color:#dfd">Receipt::Receipt(int id, const std::string&amp; date, const Cart&amp; cart, const Quote&amp; quote, const PaymentResult&amp; payment) : id(id), date(date), items(cart.getItems()), quote(quote), payment(payment)
+{
+    if (id &lt;= 0)
+        throw ShopException("Invalid receipt ID");</span>
+
+<span style = "background-color:#dfd">    if (date.empty())
+        throw ShopException("Receipt date cannot be empty");</span>
+
+<span style = "background-color:#dfd">    if (items.empty())
+        throw ShopException("Cannot create receipt for empty cart");</span>
+
+<span style = "background-color:#dfd">    if (quote.subtotal != cart.calculateTotal())
+        throw ShopException("Invalid receipt subtotal");</span>
+
+<span style = "background-color:#dfd">    if (quote.totalDiscount &lt; 0 || quote.totalDiscount &gt; quote.subtotal)
+        throw ShopException("Invalid receipt discount");</span>
+
+<span style = "background-color:#dfd">    if (quote.total != quote.subtotal - quote.totalDiscount)
+        throw ShopException("Invalid receipt total");</span>
+
+<span style = "background-color:#dfd">    if (!payment.success)
+        throw ShopException("Payment was not successful");</span>
+
+<span style = "background-color:#dfd">    if (payment.paid != quote.total)
+        throw ShopException("Invalid paid amount");</span>
+
+<span style = "background-color:#dfd">    if (payment.method.empty() || !payment.error.empty())
+        throw ShopException("Invalid payment result");
+}</span>
+
+int Receipt::getId() const
+<span style = "background-color:#dfd">{
+    return id;
+}</span>
+
+const std::string&amp; Receipt::getDate() const
+<span style = "background-color:#dfd">{
+    return date;
+}</span>
+
+const std::vector&lt;CartItem&gt;&amp; Receipt::getItems() const
+<span style = "background-color:#dfd">{
+    return items;
+}</span>
+
+const Quote&amp; Receipt::getQuote() const
+<span style = "background-color:#dfd">{
+    return quote;
+}</span>
+
+const PaymentResult&amp; Receipt::getPayment() const
+<span style = "background-color:#dfd">{
+    return payment;
+}</span>
+
+std::string Receipt::formatMoney(long long amount)
+<span style = "background-color:#dfd">{
+    std::ostringstream stream;
+    stream &lt;&lt; amount / 100 &lt;&lt; '.' &lt;&lt; std::setfill('0') &lt;&lt; std::setw(2) &lt;&lt; amount % 100;</span>
+
+<span style = "background-color:#dfd">    return stream.str();
+}</span>
+
+std::string Receipt::toString() const
+<span style = "background-color:#dfd">{
+    std::ostringstream stream;</span>
+
+<span style = "background-color:#dfd">    stream &lt;&lt; "========== RECEIPT ==========\n";
+    stream &lt;&lt; "Receipt ID: " &lt;&lt; id &lt;&lt; '\n';
+    stream &lt;&lt; "Date: " &lt;&lt; date &lt;&lt; '\n';</span>
+
+<span style = "background-color:#dfd">    stream &lt;&lt; "-----------------------------\n";</span>
+
+<span style = "background-color:#dfd">    for (const CartItem&amp; item : items)</span>
+    {
+<span style = "background-color:#dfd">        stream &lt;&lt; item.getProduct().getName() &lt;&lt; '\n';
+        stream &lt;&lt; item.getQuantity() &lt;&lt; " x " &lt;&lt; formatMoney(item.getProduct().getPrice()) &lt;&lt; " = " &lt;&lt; formatMoney(item.calculateTotal()) &lt;&lt; " RUB\n";
+    }
+    stream &lt;&lt; "-----------------------------\n";</span>
+
+<span style = "background-color:#dfd">    stream &lt;&lt; "Subtotal: " &lt;&lt; formatMoney(quote.subtotal) &lt;&lt; " RUB\n";
+    stream &lt;&lt; "Quantity discount: " &lt;&lt; formatMoney(quote.quantityDiscount) &lt;&lt; " RUB\n";
+    stream &lt;&lt; "Promo code: " &lt;&lt; quote.promoCode &lt;&lt; '\n';
+    stream &lt;&lt; "Promo discount: " &lt;&lt; formatMoney(quote.promoDiscount) &lt;&lt; " RUB\n";
+    stream &lt;&lt; "Loyalty discount: " &lt;&lt; formatMoney(quote.loyaltyDiscount) &lt;&lt; " RUB\n";
+    stream &lt;&lt; "Total discount: " &lt;&lt; formatMoney(quote.totalDiscount) &lt;&lt; " RUB\n";</span>
+
+<span style = "background-color:#dfd">    stream &lt;&lt; "-----------------------------\n";</span>
+
+<span style = "background-color:#dfd">    stream &lt;&lt; "Total: " &lt;&lt; formatMoney(quote.total) &lt;&lt; " RUB\n";
+    stream &lt;&lt; "Payment method: " &lt;&lt; payment.method &lt;&lt; '\n';
+    stream &lt;&lt; "Paid: " &lt;&lt; formatMoney(payment.paid) &lt;&lt; " RUB\n";</span>
+
+<span style = "background-color:#dfd">    stream &lt;&lt; "=============================\n";</span>
+
+<span style = "background-color:#dfd">    stream &lt;&lt; "Thank you for your purchase!\n";</span>
+
+<span style = "background-color:#dfd">    return stream.str();
+}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="https://github.com/OpenCppCoverage/OpenCppCoverage/releases">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>
