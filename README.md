@@ -122,6 +122,26 @@ ctest --test-dir .\build_readme -C Debug --output-on-failure
 
 Для Backend написан 271 тест. По последнему отчёту все тесты пройдены. Покрытие строк Backend составляет 98,48% (775 из 787 строк). Frontend проверяется вручную и в этот отчёт не входит.
 
+## Документация
+
+Документация классов и методов написана на английском языке. Для её генерации используются Doxygen и Graphviz.
+
+Установка на Windows:
+
+```powershell
+winget install --id DimitriVanHeesch.Doxygen -e
+winget install --id Graphviz.Graphviz -e
+```
+
+После установки нужно открыть PowerShell заново. Из корневой папки проекта выполнить:
+
+```powershell
+doxygen Doxyfile
+Start-Process .\docs\doxygen\html\index.html
+```
+
+Настройки находятся в файле `Doxyfile`. Готовая HTML-документация сохраняется в `docs/doxygen/html`. Сборка и запуск приложения для её генерации не нужны.
+
 ## Сторонние ресурсы
 
 В проекте используются стандартные ресурсы Wt и шрифт Manrope. Они распространяются на условиях своих лицензий.
